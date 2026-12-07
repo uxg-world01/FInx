@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FInx.Cal</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <div class="aurora">
+    <div class="aurora-band aurora-band-1"></div>
+    <div class="aurora-band aurora-band-2"></div>
+    <div class="aurora-band aurora-band-3"></div>
+  </div>
+
+  <div class="container">
+    <h1>Market Levels</h1>
+    <p class="disclaimer">Probabilistic projections · Not financial advice</p>
+
+    <div class="input-row">
+      <input id="symbol" placeholder="AAPL / BTC-USD / EURUSD=X / RELIANCE.NS" value="AAPL">
+      <button onclick="analyze()">Analyze</button>
+    </div>
+
+    <div id="loading" style="display:none;">Crunching market data…</div>
+    <div id="error" class="error"></div>
+
+    <div id="dashboard" style="display:none;">
+      <h2 id="title"></h2>
+      <p id="bias"></p>
+
+      <div class="chart-card">
+        <h3>📈 Price Action</h3>
+        <div id="chart"></div>
+      </div>
+
+      <div class="grid">
+        <!-- Card 1: Key Levels -->
+        <div class="card">
+          <h3>🎯 Key Levels</h3>
+          <div class="level-grid">
+            <div class="level-item level-r3"><span class="level-label">R3</span><span class="level-value" data-level="R3">0.00</span></div>
+            <div class="level-item level-r2"><span class="level-label">R2</span><span class="level-value" data-level="R2">0.00</span></div>
+            <div class="level-item level-r1"><span class="level-label">R1</span><span class="level-value" data-level="R1">0.00</span></div>
+            <div class="level-item level-open"><span class="level-label">OPEN</span><span class="level-value" data-level="Open">0.00</span></div>
+            <div class="level-item level-s1"><span class="level-label">S1</span><span class="level-value" data-level="S1">0.00</span></div>
+            <div class="level-item level-s2"><span class="level-label">S2</span><span class="level-value" data-level="S2">0.00</span></div>
+            <div class="level-item level-s3"><span class="level-label">S3</span><span class="level-value" data-level="S3">0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Expected Range (Fixed Duplicates) -->
+        <div class="card">
+          <h3>📏 Expected Range</h3>
+          <div class="level-grid">
+            <!-- MOVE % ROW -->
+            <div class="level-item level-move">
+              <span class="level-label">MOVE %</span>
+              <span class="level-value" id="move-pct">0.00%</span>
+            </div>
+
+            <div class="level-item level-high"><span class="level-label">HIGH</span><span class="level-value" data-range="expected_high">0.00</span></div>
+            <div class="level-item level-range"><span class="level-label">RANGE</span><span class="level-value" data-range="expected_range">0.00</span></div>
+            <div class="level-item level-low"><span class="level-label">LOW</span><span class="level-value" data-range="expected_low">0.00</span></div>
+            <div class="level-item level-atr"><span class="level-label">ATR</span><span class="level-value" data-level="ATR14">0.00</span></div>
+            <div class="level-item level-adr"><span class="level-label">ADR</span><span class="level-value" data-level="ADR14">0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Opening Range -->
+        <div class="card">
+          <h3>🚀 Opening Range</h3>
+          <div class="level-grid">
+            <div class="level-item level-orh"><span class="level-label">ORH</span><span class="level-value" data-or="OR_high">0.00</span></div>
+            <div class="level-item level-orl"><span class="level-label">ORL</span><span class="level-value" data-or="OR_low">0.00</span></div>
+            <div class="level-item level-long"><span class="level-label">LONG</span><span class="level-value" data-or="long_breakout">0.00</span></div>
+            <div class="level-item level-short"><span class="level-label">SHORT</span><span class="level-value" data-or="short_breakdown">0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Card 4: Turning Windows -->
+        <div class="card">
+          <h3>⏰ Turning Windows</h3>
+          <ul id="times"></ul>
+        </div>
+      </div>
+
+      <!-- Card 5: Latest News -->
+      <div class="card" style="margin-top:24px;">
+        <h3>📰 Latest News</h3>
+        <ul id="news"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>

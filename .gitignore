@@ -1,0 +1,6 @@
+.env
+build
+dist
+_pycache__
+bin
+.buildozer
