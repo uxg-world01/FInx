@@ -1,4 +1,4 @@
-# FinHub.Cal
+# FInx Web/Android/Windows application
 
 FinHub.Cal is a Flask web app for exploring market levels and daily range projections. Enter a ticker to view estimated support/resistance levels, an expected range, a simple directional bias, and available market news.
 
