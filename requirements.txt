@@ -63,3 +63,5 @@ Werkzeug==3.1.9
 wheel==0.48.0
 xbuild==0.5.0
 yfinance==1.8.0
+flask
+gunicorn
